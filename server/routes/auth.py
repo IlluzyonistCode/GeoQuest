@@ -11,7 +11,7 @@ auth_bp = Blueprint('auth', __name__)
 def register():
     data = request.get_json()
     username = data.get('username', '').strip()
-    email= data.get('email', '').strip().lower()
+    email = data.get('email', '').strip().lower()
     password = data.get('password', '')
 
     if not username or not email or not password:
@@ -29,8 +29,9 @@ def register():
     user = User(
         username=username,
         email=email,
-        password_hash=generate_password_hash(password),
+        password_hash=generate_password_hash(password)
     )
+
     db.session.add(user)
     db.session.flush()
 
@@ -38,8 +39,8 @@ def register():
     db.session.commit()
 
     token = create_access_token(identity=str(user.id))
+    
     return jsonify({'token': token, 'user': user.to_dict()}), 201
-
 
 @auth_bp.route('/login', methods=['POST'])
 def login():
@@ -48,10 +49,12 @@ def login():
     password = data.get('password', '')
 
     user = User.query.filter_by(username=username).first()
+
     if not user or not check_password_hash(user.password_hash, password):
         return jsonify({'error': 'Неверный логин или пароль'}), 401
 
     token = create_access_token(identity=str(user.id))
+
     return jsonify({'token': token, 'user': user.to_dict()}), 200
 
 
@@ -59,4 +62,5 @@ def login():
 @jwt_required()
 def me():
     user = User.query.get_or_404(int(get_jwt_identity()))
+
     return jsonify(user.to_dict()), 200

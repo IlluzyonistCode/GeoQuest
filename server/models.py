@@ -1,22 +1,21 @@
 import math
-from datetime import datetime
 from geoalchemy2 import Geometry
 from geoalchemy2.shape import to_shape
+from datetime import datetime
 from extensions import db
-
 
 class User(db.Model):
     __tablename__ = 'users'
 
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(80),  unique=True, nullable=False)
+    username = db.Column(db.String(80), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(256), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     progress = db.relationship(
         'UserProgress', back_populates='user',
-        uselist=False, cascade='all, delete-orphan',
+        uselist=False, cascade='all, delete-orphan'
     )
 
     def to_dict(self):
@@ -55,7 +54,7 @@ class UserProgress(db.Model):
             'locations_visited': self.locations_visited,
             'artifacts_collected': self.artifacts_collected,
             'quests_completed': self.quests_completed,
-            'xp_for_next_level': self.xp_for_level(self.erudition_level + 1),
+            'xp_for_next_level': self.xp_for_level(self.erudition_level + 1)
         }
 
 
@@ -66,7 +65,7 @@ class Location(db.Model):
     name = db.Column(db.String(200), nullable=False)
     object_type = db.Column(db.String(100), nullable=False)
     era = db.Column(db.String(100), nullable=False)
-    description = db.Column(db.Text,        nullable=False)
+    description = db.Column(db.Text, nullable=False)
     photo_url = db.Column(db.String(500))
     geom = db.Column(Geometry('POINT', srid=4326), nullable=False)
     visit_radius_m = db.Column(db.Integer, default=50)
@@ -74,17 +73,19 @@ class Location(db.Model):
     character_name = db.Column(db.String(200))
     character_story = db.Column(db.Text)
 
-    artifacts = db.relationship('Artifact',    back_populates='location', lazy='dynamic')
-    quests = db.relationship('Quest',       back_populates='location', lazy='dynamic')
+    artifacts = db.relationship('Artifact', back_populates='location', lazy='dynamic')
+    quests = db.relationship('Quest', back_populates='location', lazy='dynamic')
     visit_records = db.relationship('VisitRecord', back_populates='location', lazy='dynamic')
-    postcards = db.relationship('Postcard',    back_populates='location', lazy='dynamic')
+    postcards = db.relationship('Postcard', back_populates='location', lazy='dynamic')
 
     def coords(self):
         pt = to_shape(self.geom)
+
         return pt.y, pt.x
 
     def to_dict(self, include_character=False):
         lat, lon = self.coords()
+
         d = {
             'id': self.id,
             'name': self.name,
@@ -94,11 +95,13 @@ class Location(db.Model):
             'photo_url': self.photo_url,
             'latitude': lat,
             'longitude': lon,
-            'visit_radius_m': self.visit_radius_m,
+            'visit_radius_m': self.visit_radius_m
         }
+
         if include_character:
             d['character_name'] = self.character_name
             d['character_story'] = self.character_story
+
         return d
 
 
@@ -125,7 +128,7 @@ class Artifact(db.Model):
             'era': self.era,
             'description': self.description,
             'image_url': self.image_url,
-            'xp_reward': self.xp_reward,
+            'xp_reward': self.xp_reward
         }
 
 
@@ -154,10 +157,12 @@ class Quest(db.Model):
             'description': self.description,
             'question': self.question,
             'hint': self.hint,
-            'xp_reward': self.xp_reward,
+            'xp_reward': self.xp_reward
         }
+
         if include_answer:
             d['correct_answer'] = self.correct_answer
+
         return d
 
 
@@ -224,7 +229,7 @@ class Postcard(db.Model):
             'location_id': self.location_id,
             'title': self.title,
             'image_url': self.image_url,
-            'description': self.description,
+            'description': self.description
         }
 
 
@@ -258,7 +263,7 @@ class Achievement(db.Model):
             'key': self.key,
             'title': self.title,
             'description': self.description,
-            'icon': self.icon,
+            'icon': self.icon
         }
 
 

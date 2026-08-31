@@ -1,0 +1,19 @@
+{
+  "short_name": "GeoQuest",
+  "name": "GeoQuest — Исследуй город",
+  "description": "Геолокационная игра-квест по историческим местам Саратова",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "type": "image/png",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#D4A017",
+  "background_color": "#F4E9CD",
+  "scope": "/"
+}

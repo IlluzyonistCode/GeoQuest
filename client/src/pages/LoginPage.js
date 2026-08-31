@@ -1,38 +1,42 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import api from '../utils/api';
 import './AuthPage.css';
 
 export default function LoginPage() {
-    const { login } = useAuth();
-    const navigate = useNavigate();
-    const [form, setForm] = useState({ username: '', password: '' });
-    const [error, setError] = useState('');
-    const [busy, setBusy] = useState(false);
+  const { login } = useAuth();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+  const navigate = useNavigate();
+  
+  const [form, setForm] = useState({ username: '', password: '' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
-        setError('');
-        setBusy(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        try {
-            const res = await api.post('/auth/login', form);
+    setError('');
+    setBusy(true);
 
-            login(res.data.token, res.data.user);
-            navigate('/');
-        } catch (err) {
-            setError(err.response?.data?.error || 'Ошибка входа');
-        } finally {
-            setBusy(false);
-        }
+    try {
+      const res = await api.post('/auth/login', form);
+
+      login(res.data.token, res.data.user);
+
+      navigate('/');
+    } catch (err) {
+      setError(err.response?.data?.error || 'Ошибка входа');
+    } finally {
+      setBusy(false);
     }
+  };
 
-    return (
-        <div className='auth-page'>
+  return (
+    <div className='auth-page'>
       <div className='auth-card'>
-        <h1 className='auth-logo'>🏛️ GeoQuest</h1>
+        <h1 className='auth-logo'>🏛️</h1>
+        <p className='auth-subtitle'>GeoQuest</p>
         <h2>Вход</h2>
         <form onSubmit={handleSubmit}>
           <input
@@ -40,7 +44,7 @@ export default function LoginPage() {
             type='text'
             placeholder='Имя пользователя'
             value={form.username}
-            onChange={(e) => setForm({ ...form, username: e.target.value })}
+            onChange={e => setForm({ ...form, username: e.target.value })}
             required
           />
           <input
@@ -48,7 +52,7 @@ export default function LoginPage() {
             type='password'
             placeholder='Пароль'
             value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            onChange={e => setForm({ ...form, password: e.target.value })}
             required
           />
           {error && <p className='auth-error'>{error}</p>}
@@ -61,5 +65,5 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
-    );
+  );
 }

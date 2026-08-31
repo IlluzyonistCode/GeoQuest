@@ -48,33 +48,36 @@ def nearby():
     ).fetchall()
 
     result = []
+
     for row in rows:
         loc = Location.query.get(row.id)
+
         d = loc.to_dict()
         d['distance_m'] = round(row.distance_m, 1)
-        d['visited']= loc.id in visited_ids
-        d['in_zone']= row.distance_m <= loc.visit_radius_m
+        d['visited'] = loc.id in visited_ids
+        d['in_zone'] = row.distance_m <= loc.visit_radius_m
+
         result.append(d)
 
     return jsonify(result), 200
-
 
 @locations_bp.route('/<int:location_id>', methods=['GET'])
 @jwt_required()
 def get_location(location_id):
     loc = Location.query.get_or_404(location_id)
-    return jsonify(loc.to_dict(include_character=True)), 200
 
+    return jsonify(loc.to_dict(include_character=True)), 200
 
 @locations_bp.route('/<int:location_id>/artifacts', methods=['GET'])
 @jwt_required()
 def get_artifacts(location_id):
     loc = Location.query.get_or_404(location_id)
-    return jsonify([a.to_dict() for a in loc.artifacts]), 200
 
+    return jsonify([a.to_dict() for a in loc.artifacts]), 200
 
 @locations_bp.route('/<int:location_id>/quests', methods=['GET'])
 @jwt_required()
 def get_quests(location_id):
     loc = Location.query.get_or_404(location_id)
+
     return jsonify([q.to_dict() for q in loc.quests]), 200

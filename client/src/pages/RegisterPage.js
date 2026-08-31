@@ -1,45 +1,49 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import api from '../utils/api';
 import './AuthPage.css';
 
 export default function RegisterPage() {
-    const { login } = useAuth();
-    const navigate = useNavigate();
-    const [form, setForm] = useState({ username: '', email: '', password: '' });
-    const [error, setError] = useState('');
-    const [busy, setBusy] = useState(false);
+  const { login } = useAuth();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+  const navigate = useNavigate();
+  
+  const [form, setForm] = useState({ username: '', email: '', password: '' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
-        setError('');
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        if (form.password.length < 6) {
-          setError('Пароль не менее 6 символов');
+    setError('');
 
-          return;
-        }
+    if (form.password.length < 6) {
+      setError('Пароль не менее 6 символов');
 
-        setBusy(true);
-
-        try {
-            const res = await api.post('/auth/register', form);
-
-            login(res.data.token, res.data.user);
-            navigate('/');
-        } catch (err) {
-            setError(err.response?.data?.error || 'Ошибка регистрации');
-        } finally {
-            setBusy(false);
-        }
+      return;
     }
 
-    return (
-        <div className='auth-page'>
+    setBusy(true);
+
+    try {
+      const res = await api.post('/auth/register', form);
+
+      login(res.data.token, res.data.user);
+
+      navigate('/');
+    } catch (err) {
+      setError(err.response?.data?.error || 'Ошибка регистрации');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className='auth-page'>
       <div className='auth-card'>
-        <h1 className='auth-logo'>🏛️ GeoQuest</h1>
+        <h1 className='auth-logo'>🏛️</h1>
+        <p className='auth-subtitle'>GeoQuest</p>
         <h2>Регистрация</h2>
         <form onSubmit={handleSubmit}>
           <input
@@ -47,7 +51,7 @@ export default function RegisterPage() {
             type='text'
             placeholder='Имя пользователя'
             value={form.username}
-            onChange={(e) => setForm({ ...form, username: e.target.value })}
+            onChange={e => setForm({ ...form, username: e.target.value })}
             required
           />
           <input
@@ -55,7 +59,7 @@ export default function RegisterPage() {
             type='email'
             placeholder='Email'
             value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            onChange={e => setForm({ ...form, email: e.target.value })}
             required
           />
           <input
@@ -63,7 +67,7 @@ export default function RegisterPage() {
             type='password'
             placeholder='Пароль (не менее 6 символов)'
             value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            onChange={e => setForm({ ...form, password: e.target.value })}
             required
           />
           {error && <p className='auth-error'>{error}</p>}
@@ -76,5 +80,5 @@ export default function RegisterPage() {
         </p>
       </div>
     </div>
-    );
+  );
 }

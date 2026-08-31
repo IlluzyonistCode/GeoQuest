@@ -2,15 +2,31 @@
 <html lang="ru">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="theme-color" content="#1a237e" />
-    <title>GeoQuest — Историческое приключение</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#D4A017" />
+  <meta name="description" content="Геолокационная игра-квест по историческим местам Саратова" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="GeoQuest" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <title>GeoQuest — Историческое приключение</title>
 </head>
 
 <body>
-    <noscript>Для работы GeoQuest необходим JavaScript.</noscript>
-    <div id="root"></div>
+  <noscript>Для работы GeoQuest необходим JavaScript.</noscript>
+  <div id="root"></div>
+  <script>
+    if ('serviceWorker' in navigator)
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.warn('SW registration failed:', err));
+      });
+  </script>
 </body>
 
 </html>

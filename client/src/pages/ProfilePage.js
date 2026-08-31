@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import api from '../utils/api';
 import './ProfilePage.css';
@@ -7,6 +7,7 @@ const xpForLevel = (level) => 50 * Math.pow(level - 1, 2);
 
 export default function ProfilePage() {
     const { user } = useAuth();
+    
     const [progress, setProgress] = useState(null);
     const [artifacts, setArtifacts] = useState([]);
     const [postcards, setPostcards] = useState([]);
